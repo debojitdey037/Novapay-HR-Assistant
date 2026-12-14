@@ -1,0 +1,7 @@
+.env
+.venv/
+chroma_db/
+__pycache__/
+*.pyc
+# The manual is marked "Confidential - Do Not Distribute": keep it out of Git.
+data/*.pdf

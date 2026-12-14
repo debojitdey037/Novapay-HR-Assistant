@@ -1,0 +1,6 @@
+chromadb==1.5.9
+pypdf==6.17.0
+python-dotenv==1.2.3
+onnxruntime
+tokenizers
+numpy

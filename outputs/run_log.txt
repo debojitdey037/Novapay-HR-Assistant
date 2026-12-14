@@ -1,0 +1,49 @@
+$ python main.py
+[db] loaded 98 chunks from chroma_db/ (no re-embedding)
+[mode] LLM (gemini-3.5-flash-lite)
+
+Q1. What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?
+  answer : The mandatory cliff period for Band-3 ESOP grants is 1 year (12 months), at the completion of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.
+  sources: [11]
+
+Q2. Which items are listed on the 4th-floor cafeteria lunch menu for this Friday?
+  answer : [not found]
+  sources: []
+
+Q3. What is the maximum daily hotel-lodging reimbursement limit, in USD, for employee business travel to Tier-1 international cities?
+  answer : The maximum daily hotel lodging reimbursement cap for Tier-1 international cities is $350 USD per night (excluding local occupancy taxes).
+  sources: [27]
+
+Q4. How many weeks of paid paternity leave are full-time employees entitled to, and within what period after the child's birth must the leave be taken?
+  answer : Full-time NovaPay employees are entitled to 6 weeks of 100% paid paternity leave, which must be taken within 6 months (26 weeks) of the date of birth or adoption placement.
+  sources: [39]
+
+Q5. What annual percentage rate (APR) is charged on NovaPay's consumer gold credit card?
+  answer : [not found]
+  sources: []
+
+$ python -m unittest discover -s tests -v
+test_q1 (test_rag.AssessmentQuestions.test_q1) ... [db] loaded 98 chunks from chroma_db/ (no re-embedding)
+ok
+test_q2 (test_rag.AssessmentQuestions.test_q2) ... ok
+test_q3 (test_rag.AssessmentQuestions.test_q3) ... ok
+test_q4 (test_rag.AssessmentQuestions.test_q4) ... ok
+test_q5 (test_rag.AssessmentQuestions.test_q5) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.372s
+
+OK
+
+$ python probe.py
+[db] loaded 98 chunks from chroma_db/ (no re-embedding)
+PASS expected=11 got=[11] | How long is the ESOP cliff for Band-3 engineers?
+PASS expected=27 got=[27] | What is the hotel cap per night in Tokyo?
+PASS expected=39 got=[39] | How much paternity leave do I get?
+PASS expected=39 got=[39] | Can dads take time off when a baby is born?
+PASS expected=None got=[] | How many weeks of paid maternity leave are full-time employees entitled to?
+PASS expected=None got=[] | What is the hotel lodging reimbursement limit for Tier-2 international cities?
+PASS expected=None got=[] | What is the ESOP vesting schedule for Band-2 engineers?
+PASS expected=None got=[] | What is the daily meal allowance for business travel?
+PASS expected=None got=[] | What is the capital of France?
+9/9 passed
